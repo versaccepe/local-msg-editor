@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "name": "Local Message Editor",
+  "description": "AyuGram plugin for locally editing message text",
+  "plugins": [
+    {
+      "id": "local-msg-editor",
+      "name": "Local message editor",
+      "description": ".edit to reply - edit message text, .clsa - clear all edited messages",
+      "author": "@shikaatux | @shikaatuxplugins",
+      "version": "1.0.0",
+      "category": ["chats"],
+      "file": "plugins/local_msg_editor.plugin",
+      "sha256": "661fbdc59299d585f2ec947321a1fd10ff3daaacb3f6adf6c0f13f947b260dc6",
+      "size": 2059
+    }
+  ]
+}
