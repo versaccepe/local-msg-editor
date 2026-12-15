@@ -11,8 +11,8 @@
       "version": "1.0.0",
       "category": ["chats"],
       "file": "plugins/local_msg_editor.plugin",
-      "sha256": "204cce6ac827006d3a3fc83064b0411d15b7e7a3701fb4b18bfd62c0a6399c33",
-      "size": 2058
+      "sha256": "471593fec9cba9123a020680ba6488ac6d198678a565e27b8f4c7d23d50ef410",
+      "size": 2083
     }
   ]
 }

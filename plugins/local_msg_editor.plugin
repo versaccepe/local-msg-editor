@@ -7,45 +7,49 @@ __icon__ = "exteraPlugins/0"
 
 from typing import Any
 
-
 from base_plugin import BasePlugin, MethodHook, HookResult, HookStrategy
 
 from org.telegram.messenger import MessageObject
 from org.telegram.ui.Cells import ChatMessageCell
 from java.lang import Boolean
+
+
 class LocalHook(MethodHook):
-    def init(self, plugin):
+    def __init__(self, plugin):
         self.plugin = plugin
 
     def before_hooked_method(self, param):
         try:
-            if param.args[0].getId() in self.plugin.need_edit.keys():
-                param.args[0].applyNewText(self.plugin.need_edit[param.args[0].getId()])
+            msg_id = param.args[0].getId()
+            if msg_id in self.plugin.need_edit:
+                param.args[0].applyNewText(self.plugin.need_edit[msg_id])
                 param.args[0].forceUpdate = True
         except Exception as e:
             self.plugin.log(f"Fail {e}")
 
 
-class B(BasePlugin):
-    def init(self):
-        super().init()
-        self.need_edit = {}
+class LocalMsgEditor(BasePlugin):
     def on_plugin_load(self) -> None:
+        self.need_edit = {}
         try:
             self.add_on_send_message_hook()
-            mtd = ChatMessageCell.getClass().getDeclaredMethod("setMessageContent", MessageObject.getClass(), MessageObject.GroupedMessages.getClass(), Boolean.TYPE, Boolean.TYPE, Boolean.TYPE)
+            mtd = ChatMessageCell.getClass().getDeclaredMethod(
+                "setMessageContent",
+                MessageObject.getClass(),
+                MessageObject.GroupedMessages.getClass(),
+                Boolean.TYPE, Boolean.TYPE, Boolean.TYPE
+            )
             self.hook = self.hook_method(mtd, LocalHook(self), priority=10)
         except Exception as e:
-            self.log(f"Failed {e}")
-
+            self.log(f"Failed to load: {e}")
 
     def on_send_message_hook(self, account: int, params: Any):
         try:
-            params_splitted = params.message.split(maxsplit = 1)
-            if params_splitted[0] == ".edit":
-                self.need_edit[params.replyToMsg.getId()] = params_splitted[1]
+            parts = params.message.split(maxsplit=1)
+            if parts[0] == ".edit":
+                self.need_edit[params.replyToMsg.getId()] = parts[1]
                 return HookResult(HookStrategy.CANCEL)
-            if params_splitted[0] == ".clsa":
+            if parts[0] == ".clsa":
                 self.need_edit = {}
                 return HookResult(HookStrategy.CANCEL)
             return HookResult(HookStrategy.DEFAULT)
