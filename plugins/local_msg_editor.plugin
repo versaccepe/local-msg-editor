@@ -1,10 +1,9 @@
-id = "local-msg-editor"
-name = "Local message editor"
-description = ".edit to reply - edit message text \n.clsa - clear all edited messages"
-author = "@shikaatux | @shikaatuxplugins"
-version = "1.0.0"
-icon = "exteraPlugins/0"
-min_version = "11.12.0"
+__id__ = "local-msg-editor"
+__name__ = "Local message editor"
+__description__ = ".edit to reply - edit message text, .clsa - clear all edited messages"
+__author__ = "@shikaatux | @shikaatuxplugins"
+__version__ = "1.0.0"
+__icon__ = "exteraPlugins/0"
 
 from typing import Any
 
